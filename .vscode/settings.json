@@ -1,0 +1,8 @@
+{
+    "java.project.sourcePaths": ["src"],
+    "java.project.outputPath": "out",
+    "files.exclude": {
+        "**/out": true,
+        "**/*.class": true
+    }
+}
