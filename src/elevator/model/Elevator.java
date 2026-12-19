@@ -12,9 +12,7 @@ import java.util.List;
 import java.util.concurrent.atomic.AtomicLong;
 
 /**
- * Лифт — отдельный поток. Обслуживает назначенные ему вызовы по алгоритму
- * LOOK (движение в текущем направлении с остановками по попутным вызовам,
- * затем разворот) с контролем суммарного веса пассажиров в кабине.
+ * Лифт — отдельный поток. 
  */
 public final class Elevator implements Runnable {
 
@@ -118,8 +116,7 @@ public final class Elevator implements Runnable {
     }
 
     /**
-     * Оценка времени (в симулированных мс) до момента, когда лифт сможет
-     * забрать пассажира. Используется диспетчером для выбора лучшего лифта.
+     * Оценка времени до момента, когда лифт сможет забрать пассажира. Используется диспетчером для выбора лучшего лифта.
      */
     public synchronized long estimatePickupTimeMs(Passenger passenger) {
         long travel = config.travelPerFloorMs;
@@ -327,7 +324,7 @@ public final class Elevator implements Runnable {
         log.event("%s открывает двери на этаже %d (направление: %s, загрузка %d/%d кг)",
                 name, currentFloor, direction.getRussianName(), currentLoadKg, capacityKg);
 
-        // 1. Выход пассажиров, чей целевой этаж совпал с текущим.
+        //  Выход пассажиров, чей целевой этаж совпал с текущим.
         Iterator<Passenger> iterator = onboard.iterator();
         while (iterator.hasNext()) {
             Passenger passenger = iterator.next();
@@ -343,7 +340,7 @@ public final class Elevator implements Runnable {
             }
         }
 
-        // 2. При необходимости меняем направление до посадки пассажиров.
+        //  При необходимости меняем направление до посадки пассажиров.
         if (direction == Direction.UP
                 && !hasAheadWorkLocked(Direction.UP)
                 && !hasCallAtCurrentLocked(Direction.UP)
@@ -367,7 +364,7 @@ public final class Elevator implements Runnable {
             }
         }
 
-        // 3. Посадка пассажиров попутного направления с контролем веса.
+        //  Посадка пассажиров попутного направления с контролем веса.
         if (direction != Direction.IDLE) {
             List<Passenger> candidates = new ArrayList<Passenger>();
             for (Passenger passenger : waiting) {
@@ -403,7 +400,7 @@ public final class Elevator implements Runnable {
             }
         }
 
-        // 4. Обязательный контроль суммарного веса перед закрытием дверей.
+        //  Обязательный контроль суммарного веса перед закрытием дверей.
         checkWeightBeforeClosingDoors();
 
         clock.sleep(config.doorOpenTimeMs);
